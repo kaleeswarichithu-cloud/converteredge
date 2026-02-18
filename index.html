@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Code Converter</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 10px;
+        }
+        select, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        #output {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Code Converter Website</h2>
+
+<label>Enter Code:</label>
+<textarea id="inputCode"></textarea>
+
+<label>From:</label>
+<select id="sourceLang">
+    <option>Python</option>
+    <option>C</option>
+    <option>Java</option>
+</select>
+
+<label>To:</label>
+<select id="targetLang">
+    <option>Python</option>
+    <option>C</option>
+    <option>Java</option>
+</select>
+
+<br>
+<button onclick="convertCode()">Convert</button>
+
+<h3>Converted Code:</h3>
+<div id="output"></div>
+
+<script>
+function convertCode() {
+    let input = document.getElementById("inputCode").value;
+    let from = document.getElementById("sourceLang").value;
+    let to = document.getElementById("targetLang").value;
+
+    if(from === to) {
+        document.getElementById("output").innerText = "Source and Target language cannot be same!";
+    } else {
+        document.getElementById("output").innerText =
+        "Converted from " + from + " to " + to + ":\n\n" +
+        "/* Demo Conversion */\n" + input;
+    }
+}
+</script>
+
+</body>
+</html>
